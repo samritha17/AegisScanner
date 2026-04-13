@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisScanner | Web Vulnerability Scanner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <main class="container">
+        <header>
+            <div class="logo">
+                <span class="shield">🛡️</span>
+                <h1>Aegis<span>Scanner</span></h1>
+            </div>
+            <div class="header-actions">
+                <button id="viewHistoryBtn" class="outline-btn">Scan History</button>
+            </div>
+            <p class="subtitle">Advanced Web Vulnerability Discovery Tool</p>
+        </header>
+
+        <section class="scan-input glass">
+            <div class="input-row">
+                <input type="text" id="targetUrl" placeholder="https://example.com" value="http://testphp.vulnweb.com">
+                <button id="startScanBtn">Initialize Elite Scan</button>
+            </div>
+            <div class="scan-settings">
+                <label class="setting-item">
+                    <input type="checkbox" id="checkSubdomains" checked>
+                    <span>Subdomains</span>
+                </label>
+                <label class="setting-item">
+                    <input type="checkbox" id="checkPorts" checked>
+                    <span>Port Scan</span>
+                </label>
+                <label class="setting-item">
+                    <input type="checkbox" id="checkFuzzing" checked>
+                    <span>Fuzzing</span>
+                </label>
+                <label class="setting-item">
+                    <input type="checkbox" id="stealthMode">
+                    <span>Stealth</span>
+                </label>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+            <!-- Left Panel: Progress & Stats -->
+            <div class="panel glass stats-panel">
+                <div class="tech-stack-container" id="techStack">
+                    <div class="tech-label">Technology Stack</div>
+                    <div class="tech-badges" id="techBadges">
+                        <span class="tech-badge placeholder">Detecting...</span>
+                    </div>
+                </div>
+                
+                <h3>Scan Progress</h3>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <p id="statusMsg">Ready for Elite Audit...</p>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span class="label">Links</span>
+                        <span class="value" id="statLinks">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="label">Ports</span>
+                        <span class="value" id="statPorts">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="label">Vulns</span>
+                        <span class="value critical" id="statVulns">0</span>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="vulnChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Right Panel: Live Logs & Subdomains -->
+            <div class="panel glass logs-panel">
+                <div class="panel-tabs">
+                    <button class="tab-btn active" data-tab="logs">Activity Feed</button>
+                    <button class="tab-btn" data-tab="subdomains">Subdomains</button>
+                </div>
+                
+                <div id="logs" class="logs-container tab-content active">
+                    <div class="log-entry system">System initialized. Waiting for target...</div>
+                </div>
+
+                <div id="subdomains" class="subdomains-container tab-content">
+                    <div class="empty-tab">No subdomains discovered yet.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Overlay -->
+        <div id="historyOverlay" class="overlay">
+            <div class="overlay-content glass">
+                <div class="overlay-header">
+                    <h2>Recent Scans</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div id="historyList" class="history-list">
+                    <!-- History items will be injected here -->
+                </div>
+            </div>
+        </div>
+
+        <section class="results-section">
+            <div class="results-header">
+                <h2>Vulnerability Findings</h2>
+                <button id="downloadReportBtn" disabled>Generate Report</button>
+            </div>
+            <div id="resultsGrid" class="results-grid">
+                <!-- Vulnerability cards will appear here -->
+                <p class="empty-msg">No vulnerabilities found yet.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

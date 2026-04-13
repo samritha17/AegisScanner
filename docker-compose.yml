@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  aegis-scanner:
+    build: .
+    image: aegis-scanner:latest
+    container_name: aegis_scanner
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    restart: always

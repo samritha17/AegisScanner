@@ -1,0 +1,13 @@
+node_modules/
+npm-debug.log
+.env
+.DS_Store
+.vscode/
+dist/
+coverage/
+*.png
+walkthrough.md
+task.md
+implementation_plan.md
+scans.db
+*.db
